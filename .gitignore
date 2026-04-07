@@ -1,0 +1,5 @@
+# iwashere personal notes
+.iwashere/
+.env
+node_modules/
+dist/
