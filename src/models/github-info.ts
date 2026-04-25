@@ -1,6 +1,7 @@
 import mongoose, { model, Schema } from "mongoose";
 
 export interface ReleaseAsset {
+    id: string;
     name: string;
     browser_download_url: string;
     content_type: string;
@@ -9,7 +10,7 @@ export interface ReleaseAsset {
 
 
 export interface GitHubRelease {
-    id: number;
+    id: string;
     tag_name: string;
     name: string;
     published_at: string;
@@ -18,16 +19,26 @@ export interface GitHubRelease {
 
 
 export interface GitHubRepoStats {
+    id: string;
     stargazers_count: number;
     forks_count: number;
     subscribers_count: number;
     open_issues_count: number;
 }
 
+export interface IwashereContributors {
+    id: string;
+    contributors: number;
+}
+
+export interface IwashereVersion {
+    id: string;
+    version: string;
+}
 
 
 const gitHubRelease = new Schema({
-    id: Number,
+    id: String,
     tag_name: String,
     name: String,
     published_at: String,
@@ -42,6 +53,7 @@ const gitHubRelease = new Schema({
 
 
 const gitHubRepoStats = new Schema({
+    id: String,
     stargazers_count: Number,
     forks_count: Number,
     subscribers_count: Number,
@@ -51,10 +63,12 @@ const gitHubRepoStats = new Schema({
 
 
 const iwashereVersion = new Schema({
+    id: String,
     version: String,
 });
 
 const iwashereNumberOfContributors = new Schema({
+    id: String,
     contributors: Number,
 });
 

@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { _gitHubRelease, _gitHubRepoStats, _iwashereNumberOfContributors, _iwashereVersion, GitHubRelease, GitHubRepoStats } from "../models/github-info";
+import { _gitHubRelease, _gitHubRepoStats, _iwashereNumberOfContributors, _iwashereVersion, GitHubRelease, GitHubRepoStats, IwashereContributors, IwashereVersion } from "../models/github-info";
 
 
 let isConnected = false;
@@ -24,7 +24,8 @@ export async function connectDB() {
 
 export async function saveGithubReleaseInfo(githubReleaseInfo: GitHubRelease) {
     try {
-        const savedInfo = await _gitHubRelease.findOneAndUpdate(githubReleaseInfo)
+        githubReleaseInfo.id = "releaseInfo"
+        const savedInfo = await _gitHubRelease.findOneAndUpdate({id: githubReleaseInfo.id},githubReleaseInfo)
         return savedInfo
     } catch (err) {
         console.log(err)
@@ -33,25 +34,37 @@ export async function saveGithubReleaseInfo(githubReleaseInfo: GitHubRelease) {
 
 export async function saveGithubRepoStat(githubRepoStatsInfo: GitHubRepoStats) {
     try {
-        const savedInfo = await _gitHubRepoStats.findOneAndUpdate(githubRepoStatsInfo)
+        githubRepoStatsInfo.id = "stats"
+        const savedInfo = await _gitHubRepoStats.findOneAndUpdate({id: githubRepoStatsInfo.id},githubRepoStatsInfo)
+        console.log("Saved data: ", savedInfo)
         return savedInfo
     } catch (err) {
         console.log(err)
     }
 }
 
-export async function saveIwashereVersion(iwasHereVersion: string) {
+export async function saveIwashereVersion(version: string) {
     try {
-        const savedInfo = await _iwashereVersion.findOneAndUpdate({version: iwasHereVersion})
+        let iwasHereVersion: IwashereVersion = {
+            id: "version",
+            version: version
+        }
+
+        const savedInfo = await _iwashereVersion.findOneAndUpdate({id: iwasHereVersion.id},iwasHereVersion)
         return savedInfo
     } catch (err) {
         console.log(err)
     }
 }
 
-export async function saveIwashereContributors(iwashereContributors: number) {
+export async function saveIwashereContributors(numOfContributors: number) {
     try {
-        const savedInfo = await _iwashereNumberOfContributors.findOneAndUpdate({contributors: iwashereContributors})
+        let iwashereContributors: IwashereContributors = {
+            id: "contributors",
+            contributors: numOfContributors
+        }
+
+        const savedInfo = await _iwashereNumberOfContributors.findOneAndUpdate({id: iwashereContributors.id}, iwashereContributors)
         return savedInfo
     } catch (err) {
         console.log(err)
